@@ -1,0 +1,72 @@
+{
+    "profile": {
+        "name": "Billdev",
+        "role": "Photographer & Front-end Developer",
+        "bio": "Menggabungkan seni visual fotografi dengan keindahan kode. Spesialis dalam Street Photography dan desain web yang minimalis.",
+        "social": {
+            "instagram": "@billdev",
+            "email": "hello@billdev.com",
+            "phone": "+123-456-7890"
+        }
+    },
+    "skills": [
+        {
+            "category": "Web Dev",
+            "items": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Front-end"
+            ]
+        },
+        {
+            "category": "Photography",
+            "items": [
+                "Street Photography",
+                "Portrait",
+                "Commercial"
+            ]
+        },
+        {
+            "category": "Design",
+            "items": [
+                "Graphic Design",
+                "UI/UX"
+            ]
+        },
+        {
+            "category": "Writing",
+            "items": [
+                "Copywriting"
+            ]
+        }
+    ],
+    "experience": [
+        {
+            "year": "2022",
+            "company": "Arrowai Industries",
+            "role": "Visual Designer",
+            "description": "Bertanggung jawab atas visual branding dan materi pemasaran billboard."
+        }
+    ],
+    "projects": [
+        {
+            "title": "Light Trail",
+            "date": "Dec 2023",
+            "image": "images/project1.jpg",
+            "category": "Street Photography"
+        },
+        {
+            "title": "Cityscape",
+            "date": "Sep 2023",
+            "image": "images/project2.jpg",
+            "category": "Urban"
+        },
+        {
+            "title": "Sky View",
+            "date": "Sep 2023",
+            "image": "images/project3.jpg",
+            "category": "Nature"
+        }
+    ]
+}

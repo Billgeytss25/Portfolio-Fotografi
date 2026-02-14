@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billdev Portfolio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #ffffff;
+            --text-color: #2c3e50;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Loading Spinner --- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- Typography & Utilities --- */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .bg-light-gray {
+            background-color: #f8f9fa;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-color) !important;
+            margin-left: 20px;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .hero-img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInRight 1s ease-out 0.6s backwards;
+            transition: transform 0.3s;
+        }
+
+        .hero-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- About Section --- */
+        .about-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Skills --- */
+        .skill-badge {
+            background: #fff;
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: inline-block;
+            transition: all 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+
+        /* --- Experience Logic (Timeline) --- */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid #ddd;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: 2px solid #fff;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Projects --- */
+        .project-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: #fff;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* --- Contact --- */
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                height: auto;
+                padding: 100px 0;
+            }
+
+            .timeline {
+                padding-left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Spinner -->
+    <div id="loader">
+        <div class="text-center">
+            <div class="spinner mb-3 mx-auto"></div>
+            <h5>Memuat Portfolio...</h5>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-camera-fill me-2"></i>BILLDEV
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#projects">Proyek</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <span class="badge bg-primary mb-3 px-3 py-2 rounded-pill">Selamat Datang</span>
+                    <h1 id="hero-name">Hi, I'm Billdev</h1>
+                    <p id="hero-bio">Loading bio...</p>
+                    <a href="#contact" class="btn btn-dark btn-lg px-4 me-2 rounded-pill">Hubungi Saya</a>
+                    <a href="#projects" class="btn btn-outline-dark btn-lg px-4 rounded-pill">Lihat Karya</a>
+                </div>
+                <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                    <!-- Placeholder visual element if no image present initially -->
+                    <img src="profile.jpg" alt="Billdev Portrait" class="hero-img img-fluid"
+                        style="max-height: 500px; width: auto;"
+                        onerror="this.onerror=null; this.src='https://via.placeholder.com/400x400';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-light-gray">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-5 mb-4 mb-md-0">
+                    <img src="images/profile.jpg" alt="Profile Picture" class="about-img sticky-top" style="top: 100px;"
+                        onerror="this.src='https://via.placeholder.com/400x400.png?text=Profile+Image'">
+                </div>
+                <div class="col-md-7">
+                    <h5 class="text-primary fw-bold text-uppercase">Tentang Saya</h5>
+                    <h2 class="mb-4">Mengabadikan Momen & <br>Membangun Masa Depan Digital</h2>
+                    <p class="text-secondary mb-4" id="about-desc">
+                        Sebagai seorang yang antusias di dunia IT dan Fotografi, saya percaya bahwa keduanya membutuhkan
+                        mata yang jeli terhadap detail. Baik itu komposisi ideal dalam street photography maupun
+                        struktur kode yang bersih dalam pengembangan web.
+                    </p>
+
+                    <h5 class="fw-bold mb-3">Keahlian Saya</h5>
+                    <div id="skills-container" class="mb-4">
+                        <!-- Skills will be loaded here -->
+                        <div class="d-flex justify-content-center py-3">
+                            <div class="spinner-border spinner-border-sm" role="status"></div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <h3 class="fw-bold text-primary">3+</h3>
+                            <p class="text-muted small">Tahun Pengalaman</p>
+                        </div>
+                        <div class="col-6">
+                            <h3 class="fw-bold text-primary">15+</h3>
+                            <p class="text-muted small">Proyek Selesai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding bg-light-gray">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h5 class="text-primary fw-bold text-uppercase">Portfolio</h5>
+                <h2>Karya Terbaru</h2>
+                <p class="text-muted">Kumpulan proyek fotografi dan web development pilihan.</p>
+            </div>
+
+            <div class="row g-4" id="projects-list">
+                <!-- Projects will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h5 class="text-primary fw-bold text-uppercase">Kontak</h5>
+                    <h2 class="mb-4">Mari Kita Berkolaborasi</h2>
+                    <p class="mb-5 text-secondary">Apakah Anda memiliki proyek yang ingin didiskusikan? Atau sekadar
+                        ingin menyapa? Jangan ragu untuk menghubungi saya.</p>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+                    <h5 class="fw-bold">Email</h5>
+                    <p id="contact-email" class="text-muted">Loading...</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-icon"><i class="bi bi-instagram"></i></div>
+                    <h5 class="fw-bold">Instagram</h5>
+                    <p id="contact-ig" class="text-muted">Loading...</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="contact-icon"><i class="bi bi-phone"></i></div>
+                    <h5 class="fw-bold">Telepon</h5>
+                    <p id="contact-phone" class="text-muted">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Billdev Portfolio. Made with <i class="bi bi-heart-fill text-danger"></i> &
+                Bootstrap 5.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Logic -->
+    <script>
+
+
+        // 2. Fetch Data Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchData();
+        });
+
+        async function fetchData() {
+            try {
+                const response = await fetch('data.json');
+                if (!response.ok) throw new Error('Gagal memuat data');
+                const data = await response.json();
+
+                populateProfile(data.profile);
+                populateSkills(data.skills);
+
+                populateProjects(data.projects);
+
+                // --- SMART LOADER LOGIC ---
+                // 1. Cek semua gambar di halaman (baik yg statis maupun yg baru di-fetch)
+                const images = Array.from(document.images);
+                const imagePromises = images.map(img => {
+                    if (img.complete) return Promise.resolve();
+                    return new Promise(resolve => {
+                        img.onload = resolve;
+                        img.onerror = resolve;
+                    });
+                });
+
+                // 2. Logic Tunggu:
+                // - Minimal muncul 1 detik (biar keliatan animasinya/visual feature)
+                // - Maksimal nunggu 4 detik (biar gak kelamaan kalau internet lemot)
+                // - Idealnya nunggu sampai SEMUA gambar kelar
+                const imageLoad = Promise.all(imagePromises);
+                const minTime = new Promise(r => setTimeout(r, 1000));
+                const maxTime = new Promise(r => setTimeout(r, 4000));
+
+                await Promise.race([
+                    Promise.all([imageLoad, minTime]), // Skenario Ideal (Gambar siap + Min 1 detik)
+                    maxTime                            // Skenario Timeout (Maks 4 detik)
+                ]);
+
+                hideLoader();
+
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                hideLoader(); // Fail safe
+                alert('Gagal memuat data. Cek Live Server.');
+            }
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => { loader.style.display = 'none'; }, 500);
+            }
+        }
+
+        // Populate Profile Function
+        function populateProfile(profile) {
+            document.getElementById('hero-name').textContent = `Hi, I'm ${profile.name}`;
+            document.getElementById('hero-bio').textContent = profile.bio;
+            document.getElementById('contact-email').textContent = profile.social.email;
+            document.getElementById('contact-ig').textContent = profile.social.instagram;
+            document.getElementById('contact-phone').textContent = profile.social.phone;
+        }
+
+        // Populate Skills Function
+        function populateSkills(skills) {
+            const container = document.getElementById('skills-container');
+            container.innerHTML = ''; // Clear loading spinner
+
+            skills.forEach(skillGroup => {
+                skillGroup.items.forEach(item => {
+                    const badge = document.createElement('span');
+                    badge.className = 'skill-badge';
+                    badge.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>${item}`;
+                    container.appendChild(badge);
+                });
+            });
+        }
+
+
+
+        // Populate Projects Function
+        function populateProjects(projects) {
+            const list = document.getElementById('projects-list');
+            list.innerHTML = ''; // Clear loading
+
+            projects.forEach(project => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="project-card shadow-sm h-100">
+                        <img src="${project.image}" class="project-img" alt="${project.title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250.png?text=Project+Placeholder'">
+                        <div class="card-body">
+                            <span class="badge bg-light text-primary mb-2">${project.category}</span>
+                            <h5 class="card-title fw-bold">${project.title}</h5>
+                            <p class="card-text text-muted small"><i class="bi bi-calendar-event me-2"></i>${project.date}</p>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(col);
+            });
+        }
+    </script>
+</body>
+
+</html>
